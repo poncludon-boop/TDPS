@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SILLAGE — RPG monde ouvert (prototype PAS)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<aside id="hud">
+  <h1>SILLAGE <span>RPG</span></h1>
+  <p class="sub" id="zone-label">Plaine de l'Aube</p>
+
+  <div class="bar"><span class="k">PV</span><div class="track"><div id="bar-pv" class="fill pv"></div></div><span class="v" id="txt-pv">100/100</span></div>
+  <div class="bar"><span class="k">Sillage</span><div class="track"><div id="bar-sillage" class="fill sillage"></div></div><span class="v" id="txt-sillage">55</span></div>
+  <div class="bar"><span class="k">Niveau</span><div class="track"><div id="bar-xp" class="fill xp"></div></div><span class="v" id="txt-xp">1</span></div>
+
+  <div id="phase-label" class="phase exploration">EXPLORATION</div>
+
+  <div id="stance" class="hidden">
+    <button class="stance-btn active" data-stance="attaque">⚔ Attaque</button>
+    <button class="stance-btn" data-stance="parade">🛡 Parade</button>
+    <button class="stance-btn" data-stance="fuite">🏃 Fuite</button>
+  </div>
+  <button id="btn-resolve" class="resolve hidden">⚔ RÉSOLUTION</button>
+
+  <div id="hint">
+    <b>ZQSD / WASD</b> : se déplacer · <b>Maj</b> : sprint (consomme le sillage)<br>
+    <b>Clic droit + glisser</b> : caméra · <b>molette</b> : zoom · <b>E</b> : interagir
+  </div>
+  <div id="hint-combat" class="hidden">
+    <b>Clic gauche</b> près de vous puis <b>tracer</b> : le <b>cercle de sillage</b> rétrécit sur le pointeur.<br>
+    Relâcher : fin du tracé · <b>Entrée</b> ou ⚔ : résolution simultanée.
+  </div>
+
+  <canvas id="minimap" width="150" height="150"></canvas>
+  <div id="log"></div>
+</aside>
+
+<div id="toast" class="hidden"></div>
+
+<div id="overlay">
+  <div class="panel">
+    <h2>SILLAGE — RPG</h2>
+    <p>Un <b>monde ouvert</b> à explorer. Les combats reprennent le gameplay <b>PAS</b> : on trace ses
+    déplacements tour par tour, puis <b>résolution simultanée</b> des deux camps.</p>
+    <p><b>Le sillage</b> : en combat, un <b>cercle virtuel centré sur le pointeur rétrécit</b> à mesure que
+    vous tracez votre déplacement — il représente votre endurance. Plus votre réserve est grande, plus vous allez loin.</p>
+    <p><b>Postures</b> : ⚔ <b>Attaque</b> — frappe de zone à l'arrivée du tracé · 🛡 <b>Parade</b> — dégâts subis divisés par deux ·
+    🏃 <b>Fuite</b> — si votre tracé sort du cercle de combat, vous désengagez.</p>
+    <div class="specs">
+      <div><b>Explorer</b> : ZQSD/WASD, Maj pour sprinter, E pour interagir (soigneur, coffres), clic droit pour la caméra.</div>
+      <div><b>Objectif</b> : nettoyer les <b style="color:#f38ba8">camps de bandits</b>, puis abattre le <b style="color:#cba6f7">Colosse des Ruines</b> au nord.</div>
+      <div><b>Progression</b> : XP → niveau → +PV, +sillage, +dégâts. Les coffres améliorent vos stats.</div>
+    </div>
+    <button id="btn-start">ENTRER DANS LE MONDE</button>
+  </div>
+</div>
+
+<div id="overlay-fin" class="hidden">
+  <div class="panel">
+    <h2>Vous êtes tombé…</h2>
+    <p>Le soigneur du Bourg vous a ramené à la vie.</p>
+    <button id="btn-reapparaitre">RENAÎTRE AU BOURG</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

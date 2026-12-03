@@ -30,3 +30,9 @@ Ennemis : Rôdeur (35 PV, rapide), Muon (20 PV, très rapide), Colosse (90 PV, l
 - `index.html` — structure, HUD, overlay de règles
 - `style.css` — thème sombre, HUD en surimpression
 - `game.js` — moteur Three.js : scène 3D, sillage, phases WEGO, IA ennemie, tirs, caméra orbitale
+
+## Déclinaison RPG
+
+`rpg/` — **SILLAGE RPG** : prototype de RPG monde ouvert dont les combats reprennent le gameplay
+PAS (tracé tour par tour, résolution simultanée) et le sillage (cercle rétrécissant).
+Voir [rpg/README.md](./rpg/README.md).
